@@ -1,0 +1,51 @@
+
+version: 2
+
+models:
+  - name: my_first_dbt_model
+    description: "A starter dbt model"
+    columns:
+      - name: id
+        description: "The primary key for this table"
+        data_tests:
+          - unique
+          - not_null
+
+  - name: my_second_dbt_model
+    description: "A starter dbt model"
+    columns:
+      - name: id
+        description: "The primary key for this table"
+        data_tests:
+          - unique
+          - not_null
+  
+  - name: cumulative_dbt_model
+    description: "A starter dbt model"
+    columns:
+      - name: order_date
+        description: "The date of the order"
+        data_tests:
+          - not_null
+
+  - name: my_new_increment
+    description: "An incremental model that processes time data"
+    columns:
+      - name: row_time
+        description: "The time of the row, formatted as a time value"
+        data_tests:
+          - not_null
+
+  - name: playing_with_tests
+    description: "A model to play with tests"
+    columns:
+      - name: C_CUSTKEY
+        description: "The ID of the customer"
+        data_tests:
+          - not_null
+          - unique
+      - name: c_mktsegment
+        description: "The market segment of the customer"
+        data_tests:
+          - accepted_values:
+              values: ["BUILDING", "FURNITURE", "HOUSEHOLD", "AUTOMOBILE", "MACHINERY"]
