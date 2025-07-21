@@ -49,3 +49,11 @@ models:
         data_tests:
           - accepted_values:
               values: ["BUILDING", "FURNITURE", "HOUSEHOLD", "AUTOMOBILE", "MACHINERY"]
+
+
+sources:
+  - name: sample_test
+    database: SNOWFLAKE_SAMPLE_DATA
+    schema: TPCH_SF1
+    tables:
+      - name: ORDERS

@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: patients
+    description: "Patient demographic information"
+    columns:
+      - name: patient_id
+        description: "Unique identifier"
+        tests:
+          - unique
+          - not_null
+      - name: ssn
+        description: "Social Security Number, must be unique, not null, and match expected format"
+        tests:
+          - not_null
+          - unique
+      - name: email
+        description: "Patient email, should be unique and not null"
+        tests:
+          - not_null
+          - unique
+      - name: dob
+        description: "Date of birth, cannot be in the future"
+        tests:
+          - not_null
+      - name: gender
+        description: "Gender should be M or F"
+        tests:
+          - accepted_values:
+              values: ['M', 'F']
+      - name: phone
+        description: "Phone number should not be null"
+        tests:
+          - not_null
+
+  - name: appointments
+    description: "Patient appointment records"
+    columns:
+      - name: appointment_id
+        description: "Unique appointment ID"
+        tests:
+          - unique
+          - not_null
+      - name: patient_id
+        description: "References patients.patient_id"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('patients')
+              field: patient_id
+      - name: appointment_date
+        description: "Date of appointment, cannot be in the past"
+        tests:
+          - not_null
+      - name: status
+        description: "Status should be valid"
+        tests:
+          - accepted_values:
+              values: ['Scheduled', 'Completed', 'Cancelled']
+      - name: created_at
+        description: "Timestamp when appointment was created"
+        tests:
+          - not_null
+
+sources:
+  - name: INNO_DATA
+    database: DBTDB
+    schema: INNOVALON_TEST
+    tables:
+      - name: PATIENTS
+      - name: APPOINTMENTS
